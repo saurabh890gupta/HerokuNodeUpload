@@ -12,7 +12,7 @@ var session = require("express-session");
 app.use(cookieParser());
 app.use(
   session({
-    secret: "djhxcvxfgshjfgjhgsjhfgakjeauytsdfy",
+    secret: process.env.SCERETE,
     resave: false,
     saveUninitialized: true,
     cookie: { secure: true }
