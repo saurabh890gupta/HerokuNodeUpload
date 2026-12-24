@@ -1,5 +1,5 @@
 const mongoose=require('mongoose')
-
+require('dotenv').config();
 //data base coonection require
 require('../Config/dbconfig')
 
@@ -28,13 +28,16 @@ const path   = require('path');
 var Cryptr=require('cryptr');
 cryptr=new Cryptr('devnami');
 
-const keyPublishable = 'pk_test_GJR0iwIfVvYV5GDXkEeVxre2009TD5qmrX';
-const keySecret = 'sk_test_Xy2CBKqtHE9bjrihdYc42fja00Vr3PZr0N';
+const keyPublishable = process.env.STRIPE_PUBLISHABLE_KEY;
+const keySecret = process.env.STRIPE_SECRET_KEY;
+
+sgMail.setApiKey(process.env.SENDGRID_API_KEY);
+
 var stripe = require('stripe')(keySecret);
 
 const sgMail = require('@sendgrid/mail');
- sgMail.setApiKey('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');
-//  sgMail.setApiKey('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')
+ sgMail.setApiKey(process.env.SENDGRID_API_KEY);
+
 // by sendGrid send mail for fake
 module.exports.FakeMail=(req,res)=>{
     console.log("hel;lo get dat")
