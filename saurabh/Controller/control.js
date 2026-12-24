@@ -128,16 +128,16 @@ module.exports.Signup=(req,res)=>{
                                             port:465,
                                             secure:true,
                                             auth: {
-                                                    user: 'jssaurabh.gupta786@gmail.com',
-                                                    pass: 'Kumar@123'
+                                                    user: process.env.EMAIL,
+                                                    pass: process.env.Password
                                                },
                                                tls:{
                                                    rejectUnauthorized:false, 
                                                }
                                         });
-                                        var maillist=[mydata.email, 'jssaurabh.gupta786@gmail.com'];
+                                        var maillist=[mydata.email, process.env.EMAIL];
                                         const mailOptions = {
-                                            from: 'jssaurabh.gupta786@gmail.com', // sender address
+                                            from:  process.env.EMAIL, // sender address
                                             to: maillist, // list of receivers
                                             subject: 'Sending Email using saurabhProperty',
                                             text: 'you are success fully signup! in "" ',
@@ -174,9 +174,7 @@ module.exports.Signup=(req,res)=>{
         return res.status(401).json({error: err});
     }
 }
-module.exports.ActivateAccount=(req,res)=>{ //http://localhost:5050/api/activateAccount/saurabh.gup890@gmail.com?account_status=1  {this is url for send data using params}
-                                             //http://localhost:5050/api/activateAccount?account_status='+1+'&'+'email='+mydata.email+'"  
-    console.log("login body",req.query);            //for postman ===> http://localhost:5050/api/activateAccount?account_status=1&age=23
+module.exports.ActivateAccount=(req,res)=>{ 
     console.log("path pass",req.params);
     try{
         if(req.query.account_status&&req.params.email){
@@ -289,21 +287,21 @@ module.exports.Contactus=(req,res)=>{
             new Contactus(formData).save().then((data)=>{
                 if(data){
                     var transporter = nodemailer.createTransport({
-                        host:"smtp.gmail.com",
+                        host:process.env.HOST,
                         port:465,
                         secure:true,
                         auth: {
-                                user: 'jssaurabh.gupta786@gmail.com',
-                                pass: 'Kumar@123'
+                                user:  process.env.EMAIL,
+                                pass:  process.env.PASSWORD
                            },
                            tls:{
                                rejectUnauthorized:false, 
                            },
                        
                     });
-                    var maillist = [formData.email, 'jssaurabh.gupta786@gmail.com'];
+                    var maillist = [formData.email, process.env.EMAILlIST];
                     var mailOptions = {
-                        from: 'jssaurabh.gupta786@gmail.com',
+                        from: process.env.EMAIL,
                         to: maillist,
                         subject: 'Sending Email using saurabhProperty',
                         text: 'contact by ' + formData.email + " " + " " + formData.contact,
@@ -344,12 +342,12 @@ module.exports.ForgetPassword=(req,res)=>{
                 var transporter = nodemailer.createTransport({
                     service: 'gmail',
                     auth: {
-                        user: 'jssaurabh.gupta786@gmail.com',
-                        pass: 'Kumar@123'
+                        user:  process.env.EMAIL,
+                        pass: process.env.PASSWORD
                     }});
-                var maillist = [data.email, 'jssaurabh.gupta786@gmail.com'];
+                var maillist = [data.email, process.env.EMAILlIST];
                 var mailOptions = {
-                    from: 'jssaurabh.gupta786@gmail.com',
+                    from: process.env.EMAIL,
                     to:  maillist,
                     subject: 'Sending Email using Node.js',
                     text: 'you change your password!',
@@ -697,24 +695,24 @@ module.exports.GetAddress=(req,res)=>{
 
 module.exports.Payme=(req,res)=>{
     console.log("body for payment",req.body.id)
-        stripe.customers.create({email:'sau@gmail1.com',name:'kumar',phone:8999080000},function(err, customer) {
+        stripe.customers.create({email:process.env.stripemail,name:'process.env.stripename',phone:process.env.stripephone},function(err, customer) {
             // console.log('err',err,'0000res',customer);
             res.send({result:customer.id})
             if(customer.id){
                 console.log("hello data",customer.id)
-                stripe.tokens.create({card: { number: '5200828282828210', exp_month: 11, exp_year: 2021, cvc: '123'}},function(err, token) {
+                stripe.tokens.create({card: { number: req.body.cardnumber, exp_month: req.body.exp_month, exp_year: req.body.exp_year, cvc: req.body.cvc}},function(err, token) {
                     console.log("tokendata",customer.id ,token.id,token.card.id);
                     if(customer.id && token.id){
                         // console.log("inside if condition",customer.id,token.id)
                         stripe.customers.createSource(customer.id,{source: token.id},function(err, source) {
                             console.log("source",source.id)
                         stripe.charges.create({
-                            amount: 2000,
+                            amount: req.body.amount,
                             currency: "usd",
                             customer:customer.id,
                              // obtained with Stripe.js
                             card:source.id,
-                            description: "Charge for saurabh.gup890@gmail.com"
+                            description: "Charge for req.body.desc"
                           }, function(err, charge) {
                            console.log(charge,"get")
                           });
@@ -1065,20 +1063,20 @@ module.exports.changePasswordOtp=(req,res)=>{
                     console.log("ggggg",otpTime,otp);
                     
                     var transporter = nodemailer.createTransport({
-                        host:"smtp.gmail.com",
+                        host:process.env.HOST,
                         port:465,
                         secure:true,
                         auth: {
-                                user: 'jssaurabh.gupta786@gmail.com',
-                                pass: 'Kumar@123'
+                                user: process.env.EMAIL,
+                                pass: process.env.PASSWORD
                            },
                            tls:{
                                rejectUnauthorized:false, 
                            }
                     });
-                    var maillist = [req.query.email, 'jssaurabh.gupta786@gmail.com'];
+                    var maillist = [req.query.email,  process.env.EMAILLIST];
                     var mailOptions = {
-                        from: 'jssaurabh.gupta786@gmail.com',
+                        from: process.env.EMAIL,
                         to: maillist,
                         subject: 'Sending Email using saurabhProperty',
                         html:'<p><strong>otp valid for 15 min</strong></p></br>'+'<p><strong style="color:red">your otp is</strong> : '+otp+'</p>'
